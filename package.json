@@ -1,0 +1,8 @@
+{
+  "name": "firefox-helm",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test", "self-check": "node self-check.mjs", "bench": "node tools/bench-local.mjs", "build": "node tools/build-xpi.mjs" }
+}
