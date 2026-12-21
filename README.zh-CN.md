@@ -21,6 +21,8 @@
 | 单站全流程耗时（中位） | 2,212.3 ms | **764.0 ms** | 2,051.2 ms |
 | 日常调试横幅 | 0 | **0（含 `uploadFiles`）** | 默认 0（截图/上传瞬时闪现） |
 
+![FirefoxHelm v1.2.0 (Zen 1.3.0) 13 站同机全流程实测](assets/benchmark-13sites-zh.png)
+
 [English](README.md) · [Skill](skill/SKILL.md) · [隐私政策](PRIVACY.md) · [MIT](LICENSE)
 
 在已登录的 Firefox 128+ 中操作普通 HTTP(S) 页面。架构为 MV3 事件页、Node.js 18+ 本地 Native Messaging 宿主和 `firefox-browser` Skill。不依赖外部 npm 包，不修改浏览器二进制，不开启远程调试端口，不建立 WebDriver 会话，不改写 `navigator.webdriver`，不申请调试器权限。
@@ -86,3 +88,15 @@ if ((await waitFor({ text: 'example domain', ignoreCase: true })).found) {
 `npm test` 覆盖协议、隔离安装、控制器、DOM 与打包。Windows 注册表由测试替身模拟，DOM 用独立 Chromium 模拟 Gecko 特权属性，不等同于 Firefox 实机验收。安装后运行 `node self-check.mjs`（访问 example.com）及 `node tools/bench-local.mjs --rounds=3 --json`（本地表单）。安装校验器调用 `tools/probe-native.mjs` 探测宿主。需要重绘图标时，先运行 `node tools/build-icons.mjs` 再打包。
 
 先移除或停用扩展，再运行 `node uninstall_win.mjs`、`node uninstall_mac.mjs` 或 `node uninstall_linux.mjs`；LibreWolf 追加 `--librewolf`。保留已修改文件和个人配置。
+
+## 社区与友链
+
+- [LINUX DO](https://linux.do/)：欢迎在社区交流使用体验、反馈问题与提出改进建议。
+
+## 开源协议
+
+[MIT](LICENSE)
+
+## 隐私
+
+[隐私政策（简体中文 / English）](PRIVACY.md)

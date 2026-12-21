@@ -21,6 +21,8 @@
 | Single-Site Full Flow (median) | 2,212.3 ms | **764.0 ms** | 2,051.2 ms |
 | Debugger Banner | 0 | **0 (including `uploadFiles`)** | 0 default (transient on screenshot/upload) |
 
+![FirefoxHelm v1.2.0 (Zen 1.3.0) 13-Site Benchmark](assets/benchmark-13sites-zh.png)
+
 [简体中文](README.zh-CN.md) · [Skill](skill/SKILL.md) · [Privacy](PRIVACY.md) · [MIT](LICENSE)
 
 Control ordinary HTTP(S) tabs in an existing Firefox 128+ profile using a Manifest V3 event page, a local Node.js 18+ Native Messaging host and the `firefox-browser` Skill. No external npm dependencies, binary patches, remote debugging port, WebDriver session or debugger permission. The bridge does not change `navigator.webdriver`.
@@ -86,3 +88,15 @@ Runner leases last 120 seconds and renew automatically; normal exit releases tem
 `npm test` exercises the protocol, isolated installer, controllers, DOM and archive. Windows registry operations are mocked. The DOM fixture uses isolated Chromium with a simulated Gecko shadow getter, not a Firefox acceptance run. For live checks after installation run `node self-check.mjs` (opens example.com) and `node tools/bench-local.mjs --rounds=3 --json` (loopback form). `tools/probe-native.mjs` is used by the installer verifier. Regenerate the optional source icons with `node tools/build-icons.mjs` before rebuilding.
 
 Disable or remove the extension first. Run `node uninstall_win.mjs`, `node uninstall_mac.mjs` or `node uninstall_linux.mjs` (add `--librewolf` for that target). Modified files and personal profiles are preserved.
+
+## Community
+
+- [LINUX DO](https://linux.do/): Welcome to share your experience, report issues, and suggest improvements.
+
+## License
+
+[MIT](LICENSE)
+
+## Privacy
+
+[Privacy Policy (English / 简体中文)](PRIVACY.md)
