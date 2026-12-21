@@ -50,10 +50,10 @@
 
 ## 加载扩展
 
-1. `node tools/build-xpi.mjs` 生成**未签名**的 `dist/firefox-helm-v1.2.0.xpi`。扩展固定 ID 为 `firefox-helm@bohan.dev`，本地宿主的 `allowed_extensions` 仅允许该 ID。
-2. **正式版永久安装**：把 XPI 提交至 [Mozilla AMO 开发者中心](https://addons.mozilla.org/developers/)，选择自行分发（Self-distributed / Unlisted）。审核签名后，打开 `about:addons`，在齿轮菜单中选择从文件安装**已签名**的 XPI。重启及正常升级后可保留，后续版本需另行分发签名包。本地打包不代表已获得签名。
+1. **直接安装官方已签名包（推荐，重启与升级永久保留）**：从 GitHub Release 下载已由 Mozilla AMO 签名的 `firefox-helm-v1.2.0-signed.xpi`（扩展显示名 `FoxHelm`，固定 ID `firefox-helm@bohan.dev`），在 Firefox / Zen 中打开 `about:addons` → 右上角齿轮 → **「从文件安装附加组件」** 选择该文件安装。
+2. **自行打包与签名**：运行 `node tools/build-xpi.mjs` 生成未签名的 `dist/firefox-helm-v1.2.0.xpi`；如需自行签名分发，可提交至 [Mozilla AMO 开发者中心](https://addons.mozilla.org/developers/) 选择自行分发（Self-distributed / Unlisted）。
 3. **临时调试**：在 `about:debugging#/runtime/this-firefox` 选择「临时载入附加组件」，打开本地副本的 `extension/manifest.json` 或 XPI，重启后失效。开发版、Nightly、ESR、LibreWolf 也可按各自签名策略加载本地包。无需为测试修改安全设置。
-4. 点击工具栏图标，如提示缺少权限，点击「授权网页访问（必需）」并确认，必要时刷新已有页面。检查宿主连接状态。每台主机只启用一个 Firefox 配置。
+4. 点击工具栏上的 **FoxHelm** 图标，如提示缺少权限，点击「授权网页访问（必需）」并确认，必要时刷新已有页面。检查宿主连接状态。每台主机只启用一个 Firefox/Zen 配置。
 
 ## 批处理示例
 

@@ -50,10 +50,10 @@ Restart Zen and **load and authorize the add-on below in that Zen profile** for 
 
 ## Load the add-on
 
-1. Run `node tools/build-xpi.mjs`. The deterministic `dist/firefox-helm-v1.2.0.xpi` is **unsigned**. The root manifest pins `firefox-helm@bohan.dev`; the native manifest allows only that ID via `allowed_extensions`.
-2. **Permanent release installation:** submit the XPI for Mozilla AMO [self-distribution (unlisted) signing](https://addons.mozilla.org/developers/). In `about:addons`, use the gear menu to install the **signed** file. This persists across restarts and normal upgrades; distribute signed updates separately. Signing and acceptance are not automatic.
+1. **Permanent installation with signed XPI (recommended):** download the Mozilla AMO-signed `firefox-helm-v1.2.0-signed.xpi` (display name `FoxHelm`, pinned ID `firefox-helm@bohan.dev`) from GitHub Releases. In Firefox / Zen, open `about:addons` → gear menu → **Install Add-on From File…**. Persists across restarts and browser upgrades.
+2. **Build & self-sign from source:** run `node tools/build-xpi.mjs` to generate the unsigned `dist/firefox-helm-v1.2.0.xpi`, then submit it for Mozilla AMO [self-distribution (unlisted) signing](https://addons.mozilla.org/developers/) if distributing custom builds.
 3. **Temporary development:** in `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select the local `extension/manifest.json` or XPI. Temporary loading ends on restart. Developer Edition, Nightly, ESR and LibreWolf may also allow local XPI installation subject to their signing policies. Do not change security settings for this test.
-4. In the toolbar popup, click **授权网页访问（必需）** if requested and confirm HTTP(S) access. Reload existing pages if needed. Check the Native Host indicator. Use one enabled Firefox profile per host.
+4. Click the **FoxHelm** toolbar icon, click **授权网页访问（必需）** if requested and confirm HTTP(S) access. Reload existing pages if needed. Check the Native Host indicator. Use one enabled Firefox/Zen profile per host.
 
 ## Run a batch
 

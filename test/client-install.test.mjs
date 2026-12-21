@@ -231,7 +231,7 @@ test("popup and RGBA PNG icons match the manifest, installer and privacy policy"
   const manifest = JSON.parse(extensionFile("manifest.json"));
   const icons = { 16: "icons/icon-16.png", 48: "icons/icon-48.png", 128: "icons/icon-128.png" };
   assert.deepEqual(manifest.icons, icons);
-  assert.deepEqual(manifest.action, { default_icon: icons, default_title: "FirefoxHelm", default_popup: "popup.html" });
+  assert.deepEqual(manifest.action, { default_icon: icons, default_title: "FoxHelm", default_popup: "popup.html" });
   assert.ok(["popup.html", "popup.js", ...Object.values(icons)].every((entry) => extensionPlan.includes(entry)));
   for (const [name, bytes] of Object.entries(icons).map(([size, entry]) => [size, extensionFile(entry)])) {
     const size = Number(name);
